@@ -34,6 +34,16 @@
       user-select: none;
       -webkit-tap-highlight-color: transparent;
     }
+    html.app body { height: 100vh; box-sizing: border-box; overflow: hidden; }
+    html.app main { max-width: none; margin: 0; transform-origin: 0 0; }
+    /* Cada bloco recebe a altura extra na proporção do seu tamanho original */
+    html.app main > section { min-height: 0; }
+    html.app main > section:nth-of-type(1) { height: auto; flex: 192 1 0; }
+    html.app main > section:nth-of-type(2) { flex: 134 1 0; }
+    html.app main > section:nth-of-type(2) > div:first-child { flex: 96 1 0; grid-auto-rows: 1fr; }
+    html.app main > section:nth-of-type(2) > div:last-child { flex: 30 1 0; }
+    html.app main > section:nth-of-type(3) { flex: 328 1 0; grid-auto-rows: 1fr; }
+    html.app .calc-key { height: auto; }
   </style>
 </head>
 <body class="bg-dark-surface text-dark-on-surface font-body antialiased selection:bg-dark-primary-container selection:text-dark-on-primary-container">
@@ -360,13 +370,18 @@
         native.SystemBars.setStyle({ style: isDark || version < 140 ? 'DARK' : 'LIGHT' });
       }
 
-      // Reduz a calculadora em telas baixas para caber sem rolagem
+      // Ocupa a tela inteira: amplia pela largura e estica na altura, sem distorcer
+      const BASE_WIDTH = 360;
+      const BASE_HEIGHT = 710;
       function fitScreen() {
         const main = document.querySelector('main');
-        main.style.zoom = 1;
         const body = getComputedStyle(document.body);
-        const free = window.innerHeight - parseFloat(body.paddingTop) - parseFloat(body.paddingBottom);
-        main.style.zoom = Math.min(1, free / main.offsetHeight);
+        const width = document.body.clientWidth - parseFloat(body.paddingLeft) - parseFloat(body.paddingRight);
+        const height = window.innerHeight - parseFloat(body.paddingTop) - parseFloat(body.paddingBottom);
+        const scale = Math.min(width / BASE_WIDTH, height / BASE_HEIGHT);
+        main.style.width = width / scale + 'px';
+        main.style.height = height / scale + 'px';
+        main.style.transform = 'scale(' + scale + ')';
       }
 
       function setupApp() {
