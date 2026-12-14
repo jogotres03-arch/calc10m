@@ -1,0 +1,9 @@
+{
+  "appId": "br.com.jogotres.calc10m",
+  "appName": "10 Memory Calculator",
+  "webDir": "www",
+  "backgroundColor": "#141310",
+  "plugins": {
+    "SystemBars": { "insetsHandling": "css", "style": "DARK" }
+  }
+}
