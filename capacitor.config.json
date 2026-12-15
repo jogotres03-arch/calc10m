@@ -4,6 +4,6 @@
   "webDir": "www",
   "backgroundColor": "#141310",
   "plugins": {
-    "SystemBars": { "insetsHandling": "css", "style": "DARK" }
+    "SystemBars": { "insetsHandling": "disable", "style": "DARK" }
   }
 }
