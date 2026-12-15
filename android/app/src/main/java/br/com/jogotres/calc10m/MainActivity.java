@@ -19,7 +19,9 @@ public class MainActivity extends BridgeActivity {
         View content = findViewById(android.R.id.content);
         ViewCompat.setOnApplyWindowInsetsListener(content, (view, insets) -> {
             Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout());
-            view.setPadding(bars.left, bars.top, bars.right, bars.bottom);
+            // Em cima vale a barra de status, que já cobre o recorte da câmera
+            int statusBar = insets.getInsets(WindowInsetsCompat.Type.statusBars()).top;
+            view.setPadding(bars.left, statusBar > 0 ? statusBar : bars.top, bars.right, bars.bottom);
             return WindowInsetsCompat.CONSUMED;
         });
     }

@@ -380,8 +380,30 @@
         main.style.transform = 'scale(' + scale + ')';
       }
 
+      // Tocar e segurar o nome no visor mostra as medidas do aparelho
+      function setupDiagnostics() {
+        const title = document.getElementById('active-slot-badge');
+        let timer = null;
+        const show = async () => {
+          const { text } = await native.Bars.info();
+          const box = document.createElement('pre');
+          box.id = 'diagnostico';
+          box.textContent = text + '\nPágina: ' + innerWidth + 'x' + innerHeight + ' tela ' + screen.width + 'x' + screen.height +
+            '\nTopo da calculadora: ' + Math.round(document.querySelector('main').getBoundingClientRect().top) +
+            '\nWebView: ' + ((navigator.userAgent.match(/Chrome\/([\d.]+)/) || [])[1] || '?') +
+            '\n\n(toque para fechar)';
+          box.style.cssText = 'position:fixed;left:16px;right:16px;top:40%;padding:16px;border-radius:12px;background:#000;color:#fff;font:13px/1.6 monospace;white-space:pre-wrap;z-index:9';
+          box.addEventListener('click', () => box.remove());
+          document.body.appendChild(box);
+        };
+        title.addEventListener('pointerdown', () => { timer = setTimeout(show, 800); });
+        ['pointerup', 'pointercancel', 'pointerleave'].forEach((e) => title.addEventListener(e, () => clearTimeout(timer)));
+        title.addEventListener('contextmenu', (e) => e.preventDefault());
+      }
+
       function setupApp() {
         if (!native) return;
+        setupDiagnostics();
         document.documentElement.classList.add('app');
         native.Preferences.get({ key: STORAGE_KEY }).then(({ value }) => {
           if (value) { restore(value); renderMemories(); }
