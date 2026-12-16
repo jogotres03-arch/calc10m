@@ -4,6 +4,7 @@ import android.os.Bundle;
 import android.view.View;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 import com.getcapacitor.BridgeActivity;
 
@@ -12,6 +13,8 @@ public class MainActivity extends BridgeActivity {
     public void onCreate(Bundle savedInstanceState) {
         registerPlugin(BarsPlugin.class);
         super.onCreate(savedInstanceState);
+        // Mesmo comportamento em todas as versões: o app desenha sob as barras e reserva o espaço abaixo
+        WindowCompat.setDecorFitsSystemWindows(getWindow(), false);
         // Mantém o layout original mesmo com a fonte do sistema ampliada
         getBridge().getWebView().getSettings().setTextZoom(100);
 
