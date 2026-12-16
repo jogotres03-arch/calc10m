@@ -7,7 +7,8 @@ android {
         applicationId "br.com.jogotres.calc10m"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 1
+        // Cada compilação no GitHub recebe um número maior, como a Google Play exige a cada envio
+        versionCode Integer.parseInt(System.getenv("GITHUB_RUN_NUMBER") ?: "1")
         versionName "1.0"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
