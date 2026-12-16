@@ -294,6 +294,8 @@
       let operator = null;
       let expressionText = '';
       let replaceOnType = true;   // o próximo dígito começa um número novo
+      let repeatOp = null;        // última operação, repetida ao apertar = de novo
+      let repeatValue = null;
       let hasOperand = false;     // já existe o segundo número da conta
       let operandLabel = null;    // texto de x², √ ou % no segundo número
       let isDark = true;
@@ -468,6 +470,8 @@
         replaceOnType = true;
         hasOperand = false;
         operandLabel = null;
+        repeatOp = null;
+        repeatValue = null;
       }
 
       // Valor pronto (MR, x², √, %): vale como número da conta e não recebe mais dígitos
@@ -546,7 +550,18 @@
           hasOperand = false;
           operandLabel = null;
         } else if (key === '=') {
-          if (!operator) return;
+          if (!operator) {
+            // = repetido: aplica de novo a última operação ao resultado
+            if (repeatOp === null) return;
+            expressionText = formatBR(val) + ' ' + opSymbol(repeatOp) + ' ' + formatBR(repeatValue);
+            currentInput = toInput(compute(val, repeatValue, repeatOp));
+            replaceOnType = true;
+            hasOperand = false;
+            operandLabel = null;
+            return;
+          }
+          repeatOp = operator;
+          repeatValue = val;
           expressionText = pendingText() + ' ' + (operandLabel || formatBR(val));
           currentInput = toInput(compute(previousValue, val, operator));
           previousValue = null;
