@@ -43,6 +43,13 @@
     @media (prefers-reduced-motion: reduce) { .fx-on::after { box-shadow: inset 0 0 0 1.5px rgb(var(--fx) / var(--fx-ring)); animation-duration: 120ms; } }
   </style>
   <style>
+    /* Textos dos botões: teclas 26, M+ a MCA 24, títulos M1 a M10 14 */
+    .calc-key > span.font-headline { font-size: 26px; line-height: 28px; letter-spacing: 0; }
+    .calc-key .material-symbols-outlined { font-size: 28px; }
+    .mem-action-btn > span { font-size: 24px; line-height: 28px; letter-spacing: 0; }
+    .memory-slot .slot-label { font-size: 14px; line-height: 14px; }
+  </style>
+  <style>
     /* Topo do visor: título à esquerda, botão de tema no centro, conta à direita */
     .visor-top { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; column-gap: 4px; }
     .visor-top #active-slot-badge { justify-self: start; white-space: nowrap; padding-left: 6px; padding-right: 6px; }
